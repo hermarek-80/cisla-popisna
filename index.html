@@ -42,6 +42,7 @@ header .logo{color:#ffffff}
 .logo span{white-space:nowrap}
 .logo.big{font-size:34px}
 .nav nav{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto}
+.nav>.btn{margin-left:auto}.nav nav+.btn{margin-left:0}
 .nav nav a{text-decoration:none;color:rgba(255,255,255,.82);font-weight:500;padding:8px 0}
 .nav nav a:hover{color:#ffffff}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:6px;border:0;background:var(--ink);color:var(--bg);font:600 17px Barlow;cursor:pointer;text-decoration:none}
@@ -57,7 +58,7 @@ header .logo{color:#ffffff}
 .topt{position:relative;z-index:1;padding-top:var(--hh,68px)!important;box-sizing:border-box;max-width:calc(1240px + 2 * max(5vw,16px));height:100%;margin:0 auto;padding:0 max(5vw,16px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .topt h1{max-width:13ch;font-size:clamp(38px,6vw,64px)}
 .topt p{max-width:42ch;font-size:18px;color:#e2e0dc}
-@media(max-width:700px){.top img{object-position:78% 50%}.top::after{background:linear-gradient(0deg,#1c1f22f0 0,#1c1f22aa 55%,#1c1f2233 100%)}.topt{justify-content:flex-end;padding-bottom:32px}}
+@media(max-width:700px){.top img{object-position:40% 50%}.top::after{background:linear-gradient(0deg,#1c1f22f0 0,#1c1f22aa 55%,#1c1f2233 100%)}.topt{justify-content:flex-end;padding-bottom:32px}}
 /* hero configurator */
 .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
 .stage{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center;box-shadow:0 20px 50px -30px #0008;transition:background .4s}
