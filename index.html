@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Čísla popisná na míru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Antonio:wght@300;500&family=DM+Serif+Display&family=Bebas+Neue&family=Josefin+Sans:wght@300&family=Montserrat:wght@600&family=Playfair+Display:wght@500&family=Space+Grotesk:wght@500&family=Archivo+Black&family=Poiret+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: klidné řemeslo, věcné a přívětivé, česky a lidsky
+   IDEA: kartonová montážní šablona s výřezy číslic — web se chová jako ta šablona
+   PICTURE: živý náhled čísla na fasádě v hero, vedle něj konfigurátor
+   COLOUR and TYPE: omítka / antracit / kraftový karton jako akcent; Barlow Condensed + Barlow
+   LAYOUT: navigace, konfigurátor, materiály, jak to funguje (7 kroků), co dostanete, reference, poptávka, patička */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f1ec,#16181a);--paper:light-dark(#ffffff,#1f2225);--ink:light-dark(#1c1f22,#ece9e3);
+--mute:light-dark(#5d6166,#a3a6aa);--line:light-dark(#dcd8cf,#33373b);--kraft:#c4a47c;--kraft-d:light-dark(#8a6a43,#d6b78d);
+--dark:#23272b;--ok:light-dark(#2f6b45,#7fc79a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:22px}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+img{display:block;max-width:100%}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--mute)}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{font:700 24px/1 "Barlow Condensed";text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo b{display:inline-grid;place-items:center;width:38px;height:38px;background:var(--kraft);color:#2a2116;border-radius:4px;font-size:20px}
+.nav nav{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto}
+.nav nav a{text-decoration:none;color:var(--mute);font-weight:500;padding:8px 0}
+.nav nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:6px;border:0;background:var(--ink);color:var(--bg);font:600 17px Barlow;cursor:pointer;text-decoration:none}
+.btn.k{background:var(--kraft);color:#2a2116}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--kraft-d);outline-offset:2px}
+/* top photo */
+.top{position:relative;height:clamp(420px,72vh,720px);overflow:hidden;background:#3c4144;color:#fff}
+.top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;animation:zoom 14s ease-out both}
+@keyframes zoom{from{transform:scale(1.06)}to{transform:scale(1)}}
+.top::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1c1f22e6 0,#1c1f2299 38%,transparent 65%)}
+.topt{position:relative;z-index:1;max-width:1240px;height:100%;margin:0 auto;padding:0 max(5vw,16px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.topt h1{max-width:13ch;font-size:clamp(38px,6vw,64px)}
+.topt p{max-width:42ch;font-size:18px;color:#e2e0dc}
+@media(max-width:700px){.top img{object-position:78% 50%}.top::after{background:linear-gradient(0deg,#1c1f22f0 0,#1c1f22aa 55%,#1c1f2233 100%)}.topt{justify-content:flex-end;padding-bottom:32px}}
+/* hero configurator */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.stage{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center;box-shadow:0 20px 50px -30px #0008;transition:background .4s}
+.stage::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:multiply;opacity:.55}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#fff3 0,transparent 45%,#0002 100%)}
+.w-omitka{background:#e9e6df}.w-antracit{background:#4a4f54}.w-drevo{background:repeating-linear-gradient(90deg,#9b7552 0 46px,#8d6948 46px 48px,#a27c58 48px 96px,#93704d 96px 98px)}.w-cihla{background:#a2533b}
+#num{position:relative;z-index:1;font-size:var(--fs,120px);line-height:1;letter-spacing:.02em;white-space:nowrap;transition:font-size .3s,filter .3s}
+.mount-trny #num{filter:drop-shadow(10px 14px 6px #0006)}
+.mount-lepeni #num{filter:drop-shadow(3px 4px 2px #0005)}
+.ruler{position:absolute;z-index:1;left:16px;bottom:14px;display:flex;align-items:center;gap:8px;font:600 14px Barlow;color:#fff;background:#0007;padding:6px 10px;border-radius:4px}
+.ruler i{display:block;width:3px;height:var(--rh,40px);background:currentColor;border-radius:2px}
+.wallpick{position:absolute;z-index:2;right:12px;top:12px;display:flex;gap:6px;background:#0006;padding:6px;border-radius:30px}
+.wallpick button{width:30px;height:30px;border-radius:50%;border:2px solid #fff8;cursor:pointer}
+.wallpick button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px var(--kraft)}
+.cfg{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:clamp(18px,2.5vw,28px)}
+.field{margin-bottom:20px}
+.field>label,.field>.lab{display:block;font-weight:600;margin-bottom:8px}
+input,select,textarea{font:16px Barlow;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px 14px;width:100%;min-height:48px}
+#numIn{font:600 30px "Barlow Condensed";letter-spacing:.05em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Barlow;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-align:left}
+.chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--paper)}
+.sw{width:22px;height:22px;border-radius:50%;border:1px solid #0003;flex:none}
+.chip .f{font-size:22px;line-height:1}
+.note{font-size:14px;color:var(--mute);margin-top:6px}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
+/* materials */
+.dark{background:var(--dark);color:#ece9e3}.dark .lead,.dark .note{color:#b3b6ba}
+.mats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:28px}
+.mat{background:#2c3135;border-radius:8px;padding:22px;display:flex;flex-direction:column}
+.mat .tile{height:110px;border-radius:5px;margin-bottom:18px;display:grid;place-items:center;font:600 64px "Barlow Condensed";background:#3a4045}
+.mat ul{margin:0 0 14px;padding-left:18px;color:#c9cbcd}
+.mat .cols{display:flex;gap:6px;margin-top:auto}
+/* steps */
+.order{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:28px 0 48px}
+.order div{border-top:3px solid var(--kraft);padding-top:14px}
+.order b{font:600 20px "Barlow Condensed";display:block;margin-bottom:4px}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.steps figure{margin:0;position:relative}
+.steps img{aspect-ratio:3/2;object-fit:cover;width:100%}
+.steps figure::after{content:counter(s);position:absolute;left:12px;top:12px;width:40px;height:40px;display:grid;place-items:center;background:var(--kraft);color:#2a2116;font:700 22px "Barlow Condensed";border-radius:4px}
+.steps .t{padding:16px 18px 18px}.steps .t p{margin:0;color:var(--mute)}
+.get{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:56px}
+.get img{border-radius:8px;width:100%}
+.get ul{list-style:none;padding:0;margin:0}
+.get li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.get li::before{content:"";width:18px;height:18px;margin-top:4px;border-radius:3px;background:var(--kraft)}
+/* references */
+.refs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:28px}
+.refs figure{margin:0;position:relative;border-radius:8px;overflow:hidden}
+.refs img{width:100%;height:100%;object-fit:cover}
+.refs figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 16px 12px;background:linear-gradient(transparent,#000a);color:#fff;font-size:15px}
+/* form */
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px)}
+.pick{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px;align-self:start;position:sticky;top:88px}
+.pick dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0 0 14px}
+.pick dt{color:var(--mute)}.pick dd{margin:0;font-weight:600}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.req::after{content:" *";color:var(--kraft-d)}
+.err{color:#c0392b;font-size:14px;min-height:1em;margin-top:4px}
+.chk{display:flex;gap:10px;align-items:flex-start}.chk input{width:22px;height:22px;min-height:0;margin-top:2px;flex:none}
+#done{display:none;background:var(--paper);border:2px solid var(--ok);border-radius:10px;padding:24px}
+#done pre{white-space:pre-wrap;background:var(--bg);padding:14px;border-radius:6px;font:14px/1.5 Barlow}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:15px}
+@media(max-width:900px){.hero,.form,.get{grid-template-columns:minmax(0,1fr)}.pick{position:static}}
+@media(max-width:600px){.nav nav{display:none}.refs{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}.stage{aspect-ratio:1/1}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <a class="logo" href="#top"><b>čp</b>Číslo na dům</a>
+  <nav><a href="#konfigurator">Navrhnout</a><a href="#materialy">Materiály</a><a href="#jak">Jak to funguje</a><a href="#reference">Reference</a><a href="#poptavka">Poptávka</a></nav>
+  <a class="btn k" href="#poptavka">Poptat</a>
+</div></header>
+
+<main id="top">
+<section class="top">
+  <img src="img/hero.jpg" alt="Číslo 1143 v měděném odstínu na antracitové fasádě" width="2400" height="1600" fetchpriority="high">
+  <div class="topt">
+    <h1>Číslo popisné, které sedne k&nbsp;vašemu domu</h1>
+    <p>Vyrobíme ho na míru z materiálu a v barvě podle vás. Pošleme ho i se šablonou, takže ho nalepíte rovně a sami za pár minut.</p>
+    <a class="btn k" href="#konfigurator">Navrhnout číslo</a>
+  </div>
+</section>
+
+<section class="band" id="konfigurator"><div class="wrap">
+  <h2>Navrhněte si svoje číslo</h2>
+  <p class="lead">Napište číslo, vyberte materiál, barvu, písmo a velikost. Náhled se mění hned.</p>
+  <div class="hero">
+    <div>
+      <div class="stage w-omitka mount-lepeni" id="stage" aria-label="Náhled čísla na fasádě">
+        <div class="wallpick" role="group" aria-label="Fasáda v náhledu">
+          <button data-w="omitka" style="background:#e9e6df" aria-label="Světlá omítka" aria-pressed="true"></button>
+          <button data-w="antracit" style="background:#4a4f54" aria-label="Antracitová fasáda" aria-pressed="false"></button>
+          <button data-w="drevo" style="background:#9b7552" aria-label="Dřevěný obklad" aria-pressed="false"></button>
+          <button data-w="cihla" style="background:#a2533b" aria-label="Cihla" aria-pressed="false"></button>
+        </div>
+        <div id="num">148</div>
+        <div class="ruler"><i></i><span id="rulerT">15 cm</span></div>
+      </div>
+      <p class="note">Náhled je orientační. Přesnou vizualizaci na fotce vaší fasády pošleme s nabídkou.</p>
+    </div>
+    <div class="cfg">
+      <div class="field"><label for="numIn">Vaše číslo</label>
+        <input id="numIn" value="148" maxlength="9" autocomplete="off" inputmode="text">
+        <div class="note">Číslice, lomítko i písmeno, např. 1143/7a</div></div>
+      <div class="field"><span class="lab">Materiál</span><div class="chips" id="matC"></div></div>
+      <div class="field"><span class="lab">Barva a povrch</span><div class="chips" id="colC"></div></div>
+      <div class="field"><span class="lab">Písmo</span><div class="chips" id="fontC"></div></div>
+      <div class="field"><span class="lab">Výška číslic</span><div class="chips" id="hC"></div></div>
+      <div class="field"><span class="lab">Montáž</span><div class="chips" id="mC"></div></div>
+      <div class="sum"><span id="sumT" class="note" style="margin:0"></span><a class="btn" href="#poptavka">Pokračovat k poptávce</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band dark" id="materialy"><div class="wrap">
+  <h2>Materiály a provedení</h2>
+  <p class="lead">Každý materiál stárne jinak. Vyberte ten, který ladí s fasádou a vydrží roky venku.</p>
+  <div class="mats" id="mats"></div>
+</div></section>
+
+<section class="band" id="jak"><div class="wrap">
+  <h2>Jak to funguje</h2>
+  <p class="lead">Od poptávky po hotové číslo na domě. Montáž zvládnete sami, bez vrtání a bez měření.</p>
+  <div class="order">
+    <div><b>1. Navrhnete a poptáte</b>V konfigurátoru zvolíte číslo, materiál, barvu a velikost a odešlete poptávku.</div>
+    <div><b>2. Schválíte návrh</b>Pošleme cenu, termín a náhled. Výroba začne až po vašem souhlasu.</div>
+    <div><b>3. Vyrobíme a pošleme</b>Číslice dorazí s montážní šablonou, lepidlem a návodem.</div>
+  </div>
+  <h3>Montáž krok za krokem</h3>
+  <ol class="steps" id="steps"></ol>
+
+  <div class="get">
+    <img src="img/02.jpg" alt="Kartonová šablona s výřezem čísla 148, role pásky a tuba lepidla" loading="lazy" width="800" height="533">
+    <div>
+      <h2>Co v balíčku dostanete</h2>
+      <ul>
+        <li><span><b>Číslice z vybraného materiálu</b><br>Vyřezané na míru, na zadní straně s lepicími body.</span></li>
+        <li><span><b>Montážní šablonu z kartonu</b><br>Výřezy přesně podle vašeho čísla, takže rozestupy i rovina sedí.</span></li>
+        <li><span><b>Montážní lepidlo</b><br>Pro pevné spojení s omítkou, dřevem i obkladem.</span></li>
+        <li><span><b>Návod k montáži</b><br>Stejný postup jako na fotkách výše.</span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band dark" id="reference"><div class="wrap">
+  <h2>Reference</h2>
+  <p class="lead">Pár čísel, která už visí na domech.</p>
+  <div class="refs">
+    <figure><img src="img/07.jpg" alt="Černé matné číslo 148 na bílé omítce" loading="lazy" width="800" height="533"><figcaption>148 · černá matná na bílé omítce</figcaption></figure>
+    <figure><img src="img/06.jpg" alt="Lepení číslic do šablony na fasádě" loading="lazy" width="800" height="533"><figcaption>Montáž přes šablonu</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="poptavka"><div class="wrap">
+  <h2>Poptávka</h2>
+  <p class="lead">Nezávazně. Do odpovědi pošleme cenu, termín výroby a náhled.</p>
+  <div class="form">
+    <aside class="pick"><h3>Váš výběr</h3><dl id="pickDl"></dl><a href="#konfigurator">Upravit návrh</a></aside>
+    <div>
+      <form id="f" novalidate>
+        <div class="grid2">
+          <div class="field"><label class="req" for="jm">Jméno a příjmení</label><input id="jm" autocomplete="name"><div class="err" id="e-jm"></div></div>
+          <div class="field"><label class="req" for="em">E-mail</label><input id="em" type="email" autocomplete="email"><div class="err" id="e-em"></div></div>
+          <div class="field"><label for="tel">Telefon</label><input id="tel" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="ks">Počet kusů</label><input id="ks" type="number" min="1" value="1"></div>
+        </div>
+        <div class="field"><label for="adr">Adresa doručení</label><input id="adr" autocomplete="street-address"></div>
+        <div class="field"><label for="msg">Poznámka</label><textarea id="msg" rows="4" placeholder="Např. typ fasády, jiný rozměr, číslo orientační navíc…"></textarea></div>
+        <div class="field"><label for="foto">Fotka fasády (nepovinné)</label><input id="foto" type="file" accept="image/*"><div class="note">Podle fotky připravíme vizualizaci přímo na váš dům.</div></div>
+        <div class="field chk"><input id="gdpr" type="checkbox"><label for="gdpr" class="req">Souhlasím se zpracováním údajů pro vyřízení poptávky</label></div>
+        <div class="err" id="e-gdpr"></div>
+        <button class="btn k" type="submit">Odeslat poptávku</button>
+      </form>
+      <div id="done" role="status">
+        <h3>Díky, poptávka je připravená</h3>
+        <p>Ozveme se s cenou a náhledem. Shrnutí poptávky:</p>
+        <pre id="out"></pre>
+        <button class="btn" type="button" id="copy">Zkopírovat shrnutí</button>
+        <p class="note">Ukázková verze webu: odeslání na e-mail se napojí při spuštění.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <span><b>Číslo na dům</b> · čísla popisná a orientační na míru</span>
+  <span>© 2026</span>
+</div></footer>
+
+<script>
+{
+const MAT=[
+ {id:'hlinik',n:'Hliník lakovaný',d:['Lehký, nekoroduje','Lak v odstínech RAL','Nejčastější volba'],c:[['cerna','Černá matná','#1d1f21'],['antracit','Antracit','#3b4045'],['bila','Bílá','#f2f2ef'],['bronz','Bronz','#7d5d3f']]},
+ {id:'plexi',n:'Plexisklo',d:['Lesklý nebo zrcadlový povrch','Výrazné barvy','Ideální na moderní fasády'],c:[['cernal','Černá lesklá','#0e0f10'],['zlato','Zlaté zrcadlo','linear-gradient(160deg,#f6e3a4,#b88a2e 45%,#f3d98a 60%,#8a6420)'],['rose','Měděný odstín','linear-gradient(160deg,#f0c7a8,#b97c5c 50%,#e7b897)'],['bilal','Bílá lesklá','#fafafa']]},
+ {id:'nerez',n:'Nerez',d:['Nadčasový a odolný','Kartáčovaný nebo leštěný','Vydrží desítky let'],c:[['kart','Kartáčovaný','repeating-linear-gradient(90deg,#c9ccce 0 2px,#b5b9bc 2px 3px,#d6d8da 3px 5px)'],['lest','Leštěný','linear-gradient(160deg,#fff,#9ea3a7 40%,#f2f3f4 55%,#7d8286)']]},
+ {id:'corten',n:'Corten',d:['Ocel s přírodní patinou','Hřejivá rezavá barva','Hodí se k dřevu a betonu'],c:[['rez','Přírodní rez','linear-gradient(160deg,#a0522d,#7a3b1d 50%,#b5652f)']]}
+];
+const FONTS=[
+ ['moderni','Moderní',"'Barlow Condensed'",600],
+ ['uzke','Úzké elegantní','Antonio',300],
+ ['klasicke','Klasické',"'DM Serif Display'",400],
+ ['vyrazne','Výrazné',"'Bebas Neue'",400],
+ ['tenke','Tenké geometrické',"'Josefin Sans'",300],
+ ['geometricke','Geometrické','Montserrat',600],
+ ['patkove','Elegantní patkové',"'Playfair Display'",500],
+ ['technicke','Technické',"'Space Grotesk'",500],
+ ['tucne','Tučné',"'Archivo Black'",400],
+ ['artdeco','Art deco',"'Poiret One'",400]];
+const H=[10,15,20,25,30];
+const MOUNT=[['lepeni','Nalepení přes šablonu'],['trny','Na distančních trnech']];
+const $=s=>document.querySelector(s);
+const st={num:'148',mat:'hlinik',col:'cerna',font:'moderni',h:15,m:'lepeni',wall:'omitka'};
+try{Object.assign(st,JSON.parse(localStorage.getItem('cp-cfg')||'{}'))}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mat=()=>MAT.find(m=>m.id===st.mat)||MAT[0];
+const col=()=>mat().c.find(c=>c[0]===st.col)||mat().c[0];
+const chip=(k,v,label,pre='')=>`<button type="button" class="chip" data-k="${k}" data-v="${v}" aria-pressed="${String(st[k])===String(v)}">${pre}${label}</button>`;
+function render(){
+  $('#matC').innerHTML=MAT.map(m=>chip('mat',m.id,m.n)).join('');
+  $('#colC').innerHTML=mat().c.map(c=>chip('col',c[0],c[1],`<span class="sw" style="background:${c[2]}"></span>`)).join('');
+  $('#fontC').innerHTML=FONTS.map(f=>chip('font',f[0],f[1],`<span class="f" style="font-family:${f[2]};font-weight:${f[3]}">12</span>`)).join('');
+  $('#hC').innerHTML=H.map(h=>chip('h',h,h+' cm')).join('');
+  $('#mC').innerHTML=MOUNT.map(m=>chip('m',m[0],m[1])).join('');
+  const n=$('#num'),c=col(),f=FONTS.find(x=>x[0]===st.font);
+  n.textContent=st.num||'0';
+  n.style.fontFamily=f[2];n.style.fontWeight=f[3];
+  const solid=c[2].startsWith('#');
+  n.style.color=solid?c[2]:'transparent';
+  n.style.background=solid?'none':c[2];
+  n.style.webkitBackgroundClip=solid?'border-box':'text';n.style.backgroundClip=solid?'border-box':'text';
+  const stage=$('#stage'),W=stage.clientWidth||600,len=Math.max(2,(st.num||'0').length);
+  const fs=Math.min(W*0.15*st.h/10,W*1.55/len,stage.clientHeight*0.72);
+  n.style.setProperty('--fs',fs+'px');
+  stage.style.setProperty('--rh',Math.round(fs*0.72)+'px');
+  $('#rulerT').textContent=st.h+' cm';
+  stage.className=`stage w-${st.wall} mount-${st.m}`;
+  document.querySelectorAll('.wallpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===st.wall));
+  const rows=[['Číslo',st.num||'—'],['Materiál',mat().n],['Barva',c[1]],['Písmo',f[1]],['Výška',st.h+' cm'],['Montáž',MOUNT.find(m=>m[0]===st.m)[1]]];
+  $('#sumT').textContent=`${mat().n} · ${c[1]} · ${st.h} cm`;
+  $('#pickDl').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
+  try{localStorage.setItem('cp-cfg',JSON.stringify(st))}catch(e){}
+  return rows;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.chip');
+  if(b){const k=b.dataset.k;st[k]=k==='h'?+b.dataset.v:b.dataset.v;if(k==='mat')st.col=mat().c[0][0];render();return}
+  const w=e.target.closest('.wallpick button');if(w){st.wall=w.dataset.w;render()}
+});
+const ni=$('#numIn');ni.value=st.num;
+ni.addEventListener('input',()=>{st.num=ni.value.replace(/[^0-9a-zA-Z/\- ]/g,'').slice(0,9);render()});
+$('#mats').innerHTML=MAT.map(m=>`<div class="mat"><div class="tile"><span style="background:${m.c[0][2]};-webkit-background-clip:text;background-clip:text;color:transparent">12</span></div><h3>${m.n}</h3><ul>${m.d.map(x=>`<li>${x}</li>`).join('')}</ul><div class="cols">${m.c.map(c=>`<span class="sw" title="${c[1]}" style="background:${c[2]}"></span>`).join('')}</div></div>`).join('');
+const STEPS=[
+ ['01','Rozbalte číslice','Každá číslice má na zadní straně lepicí body s ochrannou fólií.','Číslice 148 s lepicími body položené na kartonu'],
+ ['02','Připravte šablonu','Kartonová šablona má výřezy přesně podle vašeho čísla. Přibalené je i montážní lepidlo.','Kartonová šablona s výřezy, páska a lepidlo'],
+ ['03','Přiložte šablonu na fasádu','Najděte místo, srovnejte šablonu do roviny a připevněte ji malířskou páskou.','Přikládání šablony na fasádu'],
+ ['04','Připravte číslici','Sundejte ochrannou fólii z lepicích bodů. Pro jistotu můžete přidat kapku lepidla.','Číslice 4 s lepicími body v ruce'],
+ ['05','Vložte číslici do výřezu','Šablona drží rozestupy i výšku, takže každá číslice sedne na své místo.','Vkládání číslice 4 do šablony'],
+ ['06','Pevně přitlačte','Každou číslici několik vteřin pevně přitlačte k podkladu.','Přitlačování číslic v šabloně'],
+ ['07','Sundejte šablonu','Opatrně odstraňte pásku a šablonu. Číslo je hotové a rovné.','Hotové černé číslo 148 na fasádě']];
+$('#steps').innerHTML=STEPS.map(s=>`<li><figure><img src="img/${s[0]}.jpg" alt="${s[3]}" loading="lazy" width="800" height="533"></figure><div class="t"><h3>${s[1]}</h3><p>${s[2]}</p></div></li>`).join('');
+const ro=new ResizeObserver(()=>render());ro.observe($('#stage'));
+if(document.fonts)document.fonts.ready.then(render);
+let summary='';
+$('#f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>$('#'+id).value.trim();let ok=true;
+  const set=(id,m)=>{$('#e-'+id).textContent=m;if(m)ok=false};
+  set('jm',v('jm')?'':'Vyplňte jméno.');
+  set('em',/^\S+@\S+\.\S+$/.test(v('em'))?'':'Zadejte platný e-mail.');
+  set('gdpr',$('#gdpr').checked?'':'Bez souhlasu poptávku nemůžeme zpracovat.');
+  if(!ok){$('#f').querySelector('.err:not(:empty)')?.previousElementSibling?.focus?.();return}
+  const rows=render();const foto=$('#foto').files[0];
+  summary=[...rows.map(r=>r[0]+': '+r[1]),'Počet kusů: '+(v('ks')||1),'','Jméno: '+v('jm'),'E-mail: '+v('em'),v('tel')&&'Telefon: '+v('tel'),v('adr')&&'Adresa: '+v('adr'),v('msg')&&'Poznámka: '+v('msg'),foto&&'Fotka fasády: '+foto.name].filter(x=>x!==''&&x).join('\n');
+  $('#out').textContent=summary;$('#f').style.display='none';$('#done').style.display='block';$('#done').scrollIntoView({block:'start'});
+});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary);$('#copy').textContent='Zkopírováno'}catch(e){$('#copy').textContent='Kopírování se nepovedlo'}});
+render();
+}
+</script>
+</body>
+</html>
