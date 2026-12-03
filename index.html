@@ -330,7 +330,6 @@ ni.addEventListener('input',()=>{st.num=ni.value.replace(/[^0-9a-zA-Z/\- ]/g,'')
 $('#mats').innerHTML=MAT.map(m=>`<div class="mat"><div class="tile"><span style="background:${m.c[0][2]};-webkit-background-clip:text;background-clip:text;color:transparent">12</span></div><h3>${m.n}</h3><ul>${m.d.map(x=>`<li>${x}</li>`).join('')}</ul><div class="cols">${m.c.map(c=>`<span class="sw" title="${c[1]}" style="background:${c[2]}"></span>`).join('')}</div></div>`).join('');
 const STEPS=[
  ['01','Rozbalte číslice','Každá číslice má na přední straně ochrannou fólii a na zadní straně lepicí body.','Číslice 148 s lepicími body položené na kartonu'],
- ['02','Připravte šablonu','Kartonová šablona má výřezy přesně podle vašeho čísla. Přibalené je i montážní lepidlo.','Kartonová šablona s výřezy, páska a lepidlo'],
  ['03','Přiložte šablonu na fasádu','Najděte místo, srovnejte šablonu do roviny a připevněte ji malířskou páskou.','Přikládání šablony na fasádu'],
  ['04','Připravte číslici','Z lepicích bodů na zadní straně sundejte krycí papírky. Pro jistotu můžete přidat kapku lepidla.','Číslice 4 s lepicími body v ruce'],
  ['05','Vložte číslici do výřezu','Šablona drží rozestupy i výšku, takže každá číslice sedne na své místo.','Vkládání číslice 4 do šablony'],
