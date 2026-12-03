@@ -127,13 +127,18 @@ input,select,textarea{font:16px Barlow;color:var(--ink);background:var(--bg);bor
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:15px}
 @media(max-width:900px){.hero,.form,.get{grid-template-columns:minmax(0,1fr)}.pick{position:static}}
-@media(max-width:600px){.nav nav{display:none}.nav>.btn{margin-left:auto}.refs{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}.stage{aspect-ratio:1/1}}
+.burger{display:none;margin-left:auto;width:48px;height:48px;border:0;background:none;color:#fff;cursor:pointer;border-radius:6px;place-items:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:24px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:transform .2s,background .2s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}.burger span::before{top:-7px}.burger span::after{top:7px}
+header.open .burger span{background:transparent}header.open .burger span::before{transform:translateY(7px) rotate(45deg)}header.open .burger span::after{transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:600px){.burger{display:grid}.nav>.btn{display:none}.nav nav{display:none;width:100%;flex-direction:column;gap:0;margin:4px 0 8px}header.open .nav nav{display:flex}.nav nav a{padding:14px 0;font-size:18px;border-top:1px solid rgba(255,255,255,.1)}.refs{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}.stage{aspect-ratio:1/1}}
 </style>
 </head>
 <body>
 <header><div class="nav">
   <a class="logo" href="#top" aria-label="Číslo popisné – úvod"><svg viewBox="0 0 300 96" aria-hidden="true"><path d="M14 86 L150 16 L286 86" fill="none" stroke="#c4a47c" stroke-width="18" stroke-linejoin="miter"/></svg><span>číslo popisné</span></a>
-  <nav><a href="#jak">Jak to funguje</a><a href="#montaz">Montáž</a><a href="#konfigurator">Navrhnout</a><a href="#materialy">Materiály</a><a href="#reference">Reference</a><a href="#poptavka">Poptávka</a></nav>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+  <nav id="menu"><a href="#jak">Jak to funguje</a><a href="#montaz">Montáž</a><a href="#konfigurator">Navrhnout</a><a href="#materialy">Materiály</a><a href="#reference">Reference</a><a href="#poptavka">Poptávka</a></nav>
   <a class="btn k" href="#poptavka">Poptat</a>
 </div></header>
 
@@ -267,7 +272,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap
 
 <script>
 {
-const hdr=document.querySelector("header");const setH=()=>document.documentElement.style.setProperty("--hh",hdr.offsetHeight+"px");const hro=new ResizeObserver(setH);hro.observe(hdr);setH();
+const hdr=document.querySelector("header");const bg=hdr.querySelector(".burger");bg.addEventListener("click",()=>{const o=hdr.classList.toggle("open");bg.setAttribute("aria-expanded",o)});hdr.querySelectorAll("#menu a").forEach(a=>a.addEventListener("click",()=>{hdr.classList.remove("open");bg.setAttribute("aria-expanded","false")}));const setH=()=>document.documentElement.style.setProperty("--hh",hdr.offsetHeight+"px");const hro=new ResizeObserver(setH);hro.observe(hdr);setH();
 const MAT=[
  {id:'hlinik',n:'Hliník lakovaný',d:['Lehký, nekoroduje','Lak v odstínech RAL','Nejčastější volba'],c:[['cerna','Černá matná','#1d1f21'],['antracit','Antracit','#3b4045'],['bila','Bílá','#f2f2ef'],['bronz','Bronz','#7d5d3f']]},
  {id:'plexi',n:'Plexisklo',d:['Lesklý nebo zrcadlový povrch','Výrazné barvy','Ideální na moderní fasády'],c:[['cernal','Černá lesklá','#0e0f10'],['zlato','Zlaté zrcadlo','linear-gradient(160deg,#f6e3a4,#b88a2e 45%,#f3d98a 60%,#8a6420)'],['rose','Měděný odstín','linear-gradient(160deg,#f0c7a8,#b97c5c 50%,#e7b897)'],['bilal','Bílá lesklá','#fafafa']]},
