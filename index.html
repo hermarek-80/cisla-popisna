@@ -272,7 +272,7 @@ header.open .burger span{background:transparent}header.open .burger span::before
 
 <script>
 {
-const hdr=document.querySelector("header");const bg=hdr.querySelector(".burger");bg.addEventListener("click",()=>{const o=hdr.classList.toggle("open");bg.setAttribute("aria-expanded",o)});hdr.querySelectorAll("#menu a").forEach(a=>a.addEventListener("click",()=>{hdr.classList.remove("open");bg.setAttribute("aria-expanded","false")}));const setH=()=>document.documentElement.style.setProperty("--hh",hdr.offsetHeight+"px");const hro=new ResizeObserver(setH);hro.observe(hdr);setH();
+const hdr=document.querySelector("header");const bg=hdr.querySelector(".burger");bg.addEventListener("click",()=>{const o=hdr.classList.toggle("open");bg.setAttribute("aria-expanded",o)});hdr.querySelectorAll("#menu a").forEach(a=>a.addEventListener("click",()=>{hdr.classList.remove("open");bg.setAttribute("aria-expanded","false")}));const setH=()=>{if(!hdr.classList.contains("open"))document.documentElement.style.setProperty("--hh",hdr.offsetHeight+"px")};const hro=new ResizeObserver(setH);hro.observe(hdr);setH();
 const MAT=[
  {id:'hlinik',n:'Hliník lakovaný',d:['Lehký, nekoroduje','Lak v odstínech RAL','Nejčastější volba'],c:[['cerna','Černá matná','#1d1f21'],['antracit','Antracit','#3b4045'],['bila','Bílá','#f2f2ef'],['bronz','Bronz','#7d5d3f']]},
  {id:'plexi',n:'Plexisklo',d:['Lesklý nebo zrcadlový povrch','Výrazné barvy','Ideální na moderní fasády'],c:[['cernal','Černá lesklá','#0e0f10'],['zlato','Zlaté zrcadlo','linear-gradient(160deg,#f6e3a4,#b88a2e 45%,#f3d98a 60%,#8a6420)'],['rose','Měděný odstín','linear-gradient(160deg,#f0c7a8,#b97c5c 50%,#e7b897)'],['bilal','Bílá lesklá','#fafafa']]},
