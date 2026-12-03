@@ -78,6 +78,7 @@ input,select,textarea{font:16px Barlow;color:var(--ink);background:var(--bg);bor
 .chip .f{font-size:22px;line-height:1}
 .note{font-size:14px;color:var(--mute);margin-top:6px}
 .sum{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
+.alt{background:light-dark(#e8e4da,#1c1f22)}
 /* materials */
 .dark{background:var(--dark);color:#ece9e3}.dark .lead,.dark .note{color:#b3b6ba}
 .mats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:28px}
@@ -104,6 +105,7 @@ input,select,textarea{font:16px Barlow;color:var(--ink);background:var(--bg);bor
 .refs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:28px}
 .refs figure{margin:0;position:relative;border-radius:8px;overflow:hidden}
 .refs img{width:100%;height:100%;object-fit:cover}
+.refs figure{background:#2c3135}
 .refs figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 16px 12px;background:linear-gradient(transparent,#000a);color:#fff;font-size:15px}
 /* form */
 .form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px)}
@@ -125,7 +127,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <body>
 <header><div class="nav">
   <a class="logo" href="#top"><b>čp</b>Číslo na dům</a>
-  <nav><a href="#konfigurator">Navrhnout</a><a href="#materialy">Materiály</a><a href="#jak">Jak to funguje</a><a href="#reference">Reference</a><a href="#poptavka">Poptávka</a></nav>
+  <nav><a href="#jak">Jak to funguje</a><a href="#konfigurator">Navrhnout</a><a href="#materialy">Materiály</a><a href="#reference">Reference</a><a href="#poptavka">Poptávka</a></nav>
   <a class="btn k" href="#poptavka">Poptat</a>
 </div></header>
 
@@ -140,11 +142,36 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <div class="topt">
     <h1>Číslo popisné, které sedne k&nbsp;vašemu domu</h1>
     <p>Vyrobíme ho na míru z materiálu a v barvě podle vás. Pošleme ho i se šablonou, takže ho nalepíte rovně a sami za pár minut.</p>
-    <a class="btn k" href="#konfigurator">Navrhnout číslo</a>
+    <a class="btn k" href="#konfigurator">Navrhnout vlastní číslo popisné</a>
   </div>
 </section>
 
-<section class="band" id="konfigurator"><div class="wrap">
+<section class="band" id="jak"><div class="wrap">
+  <h2>Jak to funguje</h2>
+  <p class="lead">Od poptávky po hotové číslo na domě. Montáž zvládnete sami, bez vrtání a bez měření.</p>
+  <div class="order">
+    <div><b>1. Navrhnete a poptáte</b>V konfigurátoru zvolíte číslo, materiál, barvu a velikost a odešlete poptávku.</div>
+    <div><b>2. Schválíte návrh</b>Pošleme cenu, termín a náhled. Výroba začne až po vašem souhlasu.</div>
+    <div><b>3. Vyrobíme a pošleme</b>Číslice dorazí s montážní šablonou, lepidlem a návodem.</div>
+  </div>
+  <h2 style="margin-bottom:24px">Montáž krok za krokem</h2>
+  <ol class="steps" id="steps"></ol>
+
+  <div class="get">
+    <img src="img/02.jpg" alt="Kartonová šablona s výřezem čísla 148, role pásky a tuba lepidla" loading="lazy" width="800" height="533">
+    <div>
+      <h2>Co v balíčku dostanete</h2>
+      <ul>
+        <li><span><b>Číslice z vybraného materiálu</b><br>Vyřezané na míru, na přední straně s ochrannou fólií a na zadní s lepicími body.</span></li>
+        <li><span><b>Montážní šablonu z kartonu</b><br>Výřezy přesně podle vašeho čísla, takže rozestupy i rovina sedí.</span></li>
+        <li><span><b>Montážní lepidlo</b><br>Pro pevné spojení s omítkou, dřevem i obkladem.</span></li>
+        <li><span><b>Návod k montáži</b><br>Stejný postup jako na fotkách výše.</span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="konfigurator"><div class="wrap">
   <h2>Navrhněte si svoje číslo</h2>
   <p class="lead">Napište číslo, vyberte materiál, barvu, písmo a velikost. Náhled se mění hned.</p>
   <div class="hero">
@@ -181,32 +208,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <div class="mats" id="mats"></div>
 </div></section>
 
-<section class="band" id="jak"><div class="wrap">
-  <h2>Jak to funguje</h2>
-  <p class="lead">Od poptávky po hotové číslo na domě. Montáž zvládnete sami, bez vrtání a bez měření.</p>
-  <div class="order">
-    <div><b>1. Navrhnete a poptáte</b>V konfigurátoru zvolíte číslo, materiál, barvu a velikost a odešlete poptávku.</div>
-    <div><b>2. Schválíte návrh</b>Pošleme cenu, termín a náhled. Výroba začne až po vašem souhlasu.</div>
-    <div><b>3. Vyrobíme a pošleme</b>Číslice dorazí s montážní šablonou, lepidlem a návodem.</div>
-  </div>
-  <h2 style="margin-bottom:24px">Montáž krok za krokem</h2>
-  <ol class="steps" id="steps"></ol>
 
-  <div class="get">
-    <img src="img/02.jpg" alt="Kartonová šablona s výřezem čísla 148, role pásky a tuba lepidla" loading="lazy" width="800" height="533">
-    <div>
-      <h2>Co v balíčku dostanete</h2>
-      <ul>
-        <li><span><b>Číslice z vybraného materiálu</b><br>Vyřezané na míru, na přední straně s ochrannou fólií a na zadní s lepicími body.</span></li>
-        <li><span><b>Montážní šablonu z kartonu</b><br>Výřezy přesně podle vašeho čísla, takže rozestupy i rovina sedí.</span></li>
-        <li><span><b>Montážní lepidlo</b><br>Pro pevné spojení s omítkou, dřevem i obkladem.</span></li>
-        <li><span><b>Návod k montáži</b><br>Stejný postup jako na fotkách výše.</span></li>
-      </ul>
-    </div>
-  </div>
-</div></section>
-
-<section class="band dark" id="reference"><div class="wrap">
+<section class="band" id="reference"><div class="wrap">
   <h2>Reference</h2>
   <p class="lead">Pár čísel, která už visí na domech.</p>
   <div class="refs">
@@ -215,7 +218,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   </div>
 </div></section>
 
-<section class="band" id="poptavka"><div class="wrap">
+<section class="band alt" id="poptavka"><div class="wrap">
   <h2>Poptávka</h2>
   <p class="lead">Nezávazně. Do odpovědi pošleme cenu, termín výroby a náhled.</p>
   <div class="form">
