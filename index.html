@@ -93,16 +93,16 @@ input,select,textarea{font:16px Barlow;color:var(--ink);background:var(--bg);bor
 .mat ul{margin:0 0 14px;padding-left:18px;color:#c9cbcd}
 .mat .cols{display:flex;gap:6px;margin-top:auto}
 /* steps */
-.order{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:28px 0 48px}
+.order{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;margin:36px 0 0}
 .order div{border-top:3px solid var(--kraft);padding-top:14px}
 .order b{font:600 20px "Barlow Condensed";display:block;margin-bottom:4px}
-.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;counter-reset:s}
-.steps li{counter-increment:s;background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.steps{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;counter-reset:s}
+.steps li{counter-increment:s;background:#ffffff;color:#1c1f22;border:0;border-radius:8px;overflow:hidden}
 .steps figure{margin:0;position:relative}
 .steps img{aspect-ratio:3/2;object-fit:cover;width:100%}
 .steps figure::after{content:counter(s);position:absolute;left:12px;top:12px;width:40px;height:40px;display:grid;place-items:center;background:var(--kraft);color:#2a2116;font:700 22px "Barlow Condensed";border-radius:4px}
-.steps .t{padding:16px 18px 18px}.steps .t p{margin:0;color:var(--mute)}
-.get{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:56px}
+.steps .t{padding:16px 18px 18px}.steps .t p{margin:0;color:#5d6166}
+.get{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(48px,6vw,88px)}
 .get img{border-radius:8px;width:100%}
 .get ul{list-style:none;padding:0;margin:0}
 .get li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -133,7 +133,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap
 <body>
 <header><div class="nav">
   <a class="logo" href="#top" aria-label="Číslo popisné – úvod"><svg viewBox="0 0 300 96" aria-hidden="true"><path d="M14 86 L150 16 L286 86" fill="none" stroke="#c4a47c" stroke-width="18" stroke-linejoin="miter"/></svg><span>číslo popisné</span></a>
-  <nav><a href="#jak">Jak to funguje</a><a href="#konfigurator">Navrhnout</a><a href="#materialy">Materiály</a><a href="#reference">Reference</a><a href="#poptavka">Poptávka</a></nav>
+  <nav><a href="#jak">Jak to funguje</a><a href="#montaz">Montáž</a><a href="#konfigurator">Navrhnout</a><a href="#materialy">Materiály</a><a href="#reference">Reference</a><a href="#poptavka">Poptávka</a></nav>
   <a class="btn k" href="#poptavka">Poptat</a>
 </div></header>
 
@@ -160,9 +160,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap
     <div><b>2. Schválíte návrh</b>Pošleme cenu, termín a náhled. Výroba začne až po vašem souhlasu.</div>
     <div><b>3. Vyrobíme a pošleme</b>Číslice dorazí s montážní šablonou, lepidlem a návodem.</div>
   </div>
-  <h2 style="margin-bottom:24px">Montáž krok za krokem</h2>
-  <ol class="steps" id="steps"></ol>
-
   <div class="get">
     <img src="img/02.jpg" alt="Kartonová šablona s výřezem čísla 148, role pásky a tuba lepidla" loading="lazy" width="800" height="533">
     <div>
@@ -175,6 +172,12 @@ footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap
       </ul>
     </div>
   </div>
+</div></section>
+
+<section class="band dark" id="montaz"><div class="wrap">
+  <h2>Montáž krok za krokem</h2>
+  <p class="lead">Bez vrtání a bez měření. Šablona pohlídá rozestupy, výšku i rovinu.</p>
+  <ol class="steps" id="steps"></ol>
 </div></section>
 
 <section class="band alt" id="konfigurator"><div class="wrap">
