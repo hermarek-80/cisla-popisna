@@ -191,7 +191,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <div>
       <h2>Co v balíčku dostanete</h2>
       <ul>
-        <li><span><b>Číslice z vybraného materiálu</b><br>Vyřezané na míru, na zadní straně s lepicími body.</span></li>
+        <li><span><b>Číslice z vybraného materiálu</b><br>Vyřezané na míru, na přední straně s ochrannou fólií a na zadní s lepicími body.</span></li>
         <li><span><b>Montážní šablonu z kartonu</b><br>Výřezy přesně podle vašeho čísla, takže rozestupy i rovina sedí.</span></li>
         <li><span><b>Montážní lepidlo</b><br>Pro pevné spojení s omítkou, dřevem i obkladem.</span></li>
         <li><span><b>Návod k montáži</b><br>Stejný postup jako na fotkách výše.</span></li>
@@ -309,13 +309,13 @@ const ni=$('#numIn');ni.value=st.num;
 ni.addEventListener('input',()=>{st.num=ni.value.replace(/[^0-9a-zA-Z/\- ]/g,'').slice(0,9);render()});
 $('#mats').innerHTML=MAT.map(m=>`<div class="mat"><div class="tile"><span style="background:${m.c[0][2]};-webkit-background-clip:text;background-clip:text;color:transparent">12</span></div><h3>${m.n}</h3><ul>${m.d.map(x=>`<li>${x}</li>`).join('')}</ul><div class="cols">${m.c.map(c=>`<span class="sw" title="${c[1]}" style="background:${c[2]}"></span>`).join('')}</div></div>`).join('');
 const STEPS=[
- ['01','Rozbalte číslice','Každá číslice má na zadní straně lepicí body s ochrannou fólií.','Číslice 148 s lepicími body položené na kartonu'],
+ ['01','Rozbalte číslice','Každá číslice má na přední straně ochrannou fólii a na zadní straně lepicí body.','Číslice 148 s lepicími body položené na kartonu'],
  ['02','Připravte šablonu','Kartonová šablona má výřezy přesně podle vašeho čísla. Přibalené je i montážní lepidlo.','Kartonová šablona s výřezy, páska a lepidlo'],
  ['03','Přiložte šablonu na fasádu','Najděte místo, srovnejte šablonu do roviny a připevněte ji malířskou páskou.','Přikládání šablony na fasádu'],
- ['04','Připravte číslici','Sundejte ochrannou fólii z lepicích bodů. Pro jistotu můžete přidat kapku lepidla.','Číslice 4 s lepicími body v ruce'],
+ ['04','Připravte číslici','Z lepicích bodů na zadní straně sundejte krycí papírky. Pro jistotu můžete přidat kapku lepidla.','Číslice 4 s lepicími body v ruce'],
  ['05','Vložte číslici do výřezu','Šablona drží rozestupy i výšku, takže každá číslice sedne na své místo.','Vkládání číslice 4 do šablony'],
  ['06','Pevně přitlačte','Každou číslici několik vteřin pevně přitlačte k podkladu.','Přitlačování číslic v šabloně'],
- ['07','Sundejte šablonu','Opatrně odstraňte pásku a šablonu. Číslo je hotové a rovné.','Hotové černé číslo 148 na fasádě']];
+ ['07','Sundejte šablonu','Opatrně odstraňte pásku a šablonu a nakonec stáhněte ochrannou fólii z přední strany. Číslo je hotové a rovné.','Hotové černé číslo 148 na fasádě']];
 $('#steps').innerHTML=STEPS.map(s=>`<li><figure><img src="img/${s[0]}.jpg" alt="${s[3]}" loading="lazy" width="800" height="533"></figure><div class="t"><h3>${s[1]}</h3><p>${s[2]}</p></div></li>`).join('');
 const ro=new ResizeObserver(()=>render());ro.observe($('#stage'));
 if(document.fonts)document.fonts.ready.then(render);
