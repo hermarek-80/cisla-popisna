@@ -42,7 +42,6 @@ header .logo{color:#ffffff}
 .logo span{white-space:nowrap}
 .logo.big{font-size:34px}
 .nav nav{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto}
-.nav>.btn{margin-left:auto}.nav nav+.btn{margin-left:0}
 .nav nav a{text-decoration:none;color:rgba(255,255,255,.82);font-weight:500;padding:8px 0}
 .nav nav a:hover{color:#ffffff}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:6px;border:0;background:var(--ink);color:var(--bg);font:600 17px Barlow;cursor:pointer;text-decoration:none}
@@ -128,7 +127,7 @@ input,select,textarea{font:16px Barlow;color:var(--ink);background:var(--bg);bor
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:15px}
 @media(max-width:900px){.hero,.form,.get{grid-template-columns:minmax(0,1fr)}.pick{position:static}}
-@media(max-width:600px){.nav nav{display:none}.refs{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}.stage{aspect-ratio:1/1}}
+@media(max-width:600px){.nav nav{display:none}.nav>.btn{margin-left:auto}.refs{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}.stage{aspect-ratio:1/1}}
 </style>
 </head>
 <body>
