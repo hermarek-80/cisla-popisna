@@ -54,7 +54,7 @@ header .logo{color:#ffffff}
 @media(min-width:900px){.top{width:100%;height:auto;aspect-ratio:2576/1073;min-height:420px}.top img{animation:none;object-position:62% 50%}}
 @keyframes zoom{from{transform:scale(1.06)}to{transform:scale(1)}}
 .top::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1c1f22e6 0,#1c1f2299 38%,transparent 65%)}
-.topt{position:relative;z-index:1;padding-top:var(--hh,68px)!important;box-sizing:border-box;max-width:1240px;height:100%;margin:0 auto;padding:0 max(5vw,16px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.topt{position:relative;z-index:1;padding-top:var(--hh,68px)!important;box-sizing:border-box;max-width:calc(1240px + 2 * max(5vw,16px));height:100%;margin:0 auto;padding:0 max(5vw,16px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .topt h1{max-width:13ch;font-size:clamp(38px,6vw,64px)}
 .topt p{max-width:42ch;font-size:18px;color:#e2e0dc}
 @media(max-width:700px){.top img{object-position:78% 50%}.top::after{background:linear-gradient(0deg,#1c1f22f0 0,#1c1f22aa 55%,#1c1f2233 100%)}.topt{justify-content:flex-end;padding-bottom:32px}}
