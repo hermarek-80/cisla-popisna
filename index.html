@@ -45,7 +45,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .top{position:relative;height:clamp(420px,72vh,720px);overflow:hidden;background:#3c4144;color:#fff}
 .top picture{position:absolute;inset:0}
 .top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;animation:zoom 14s ease-out both}
-@media(min-width:900px){.top{width:100%;height:min(66.667vw,calc(85vh - 60px));min-height:440px}.top img{animation:none;object-position:50% 18%}}
+@media(min-width:900px){.top{width:100%;height:auto;aspect-ratio:2576/1073;min-height:420px}.top img{animation:none;object-position:62% 50%}}
 @keyframes zoom{from{transform:scale(1.06)}to{transform:scale(1)}}
 .top::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1c1f22e6 0,#1c1f2299 38%,transparent 65%)}
 .topt{position:relative;z-index:1;max-width:1240px;height:100%;margin:0 auto;padding:0 max(5vw,16px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
@@ -132,8 +132,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <main id="top">
 <section class="top">
   <picture>
-    <source type="image/webp" sizes="(max-width: 899px) max(100vw, 108vh), 100vw" srcset="img/hero-800.webp 800w, img/hero-1200.webp 1200w, img/hero-1600.webp 1600w, img/hero-2000.webp 2000w, img/hero-2576.webp 2576w">
-    <img src="img/hero-1600.jpg" sizes="(max-width: 899px) max(100vw, 108vh), 100vw" srcset="img/hero-800.jpg 800w, img/hero-1200.jpg 1200w, img/hero-1600.jpg 1600w, img/hero-2000.jpg 2000w, img/hero-2576.jpg 2576w" alt="Číslo 1143 v měděném odstínu na antracitové fasádě" width="2576" height="1717" fetchpriority="high">
+    <source media="(min-width: 900px)" type="image/webp" sizes="100vw" srcset="img/banner-800.webp 800w, img/banner-1200.webp 1200w, img/banner-1600.webp 1600w, img/banner-2000.webp 2000w, img/banner-2576.webp 2576w">
+    <source media="(min-width: 900px)" sizes="100vw" srcset="img/banner-800.jpg 800w, img/banner-1200.jpg 1200w, img/banner-1600.jpg 1600w, img/banner-2000.jpg 2000w, img/banner-2576.jpg 2576w">
+    <source type="image/webp" sizes="max(100vw, 108vh)" srcset="img/hero-800.webp 800w, img/hero-1200.webp 1200w, img/hero-1600.webp 1600w, img/hero-2000.webp 2000w, img/hero-2576.webp 2576w">
+    <img src="img/banner-1600.jpg" sizes="max(100vw, 108vh)" srcset="img/hero-800.jpg 800w, img/hero-1200.jpg 1200w, img/hero-1600.jpg 1600w, img/hero-2000.jpg 2000w, img/hero-2576.jpg 2576w" alt="Číslo 1143 v měděném odstínu na antracitové fasádě" width="2576" height="1073" fetchpriority="high">
   </picture>
   <div class="topt">
     <h1>Číslo popisné, které sedne k&nbsp;vašemu domu</h1>
