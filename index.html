@@ -34,15 +34,16 @@ img{display:block;max-width:100%;height:auto}
 .wrap{max-width:1240px;margin:0 auto}
 .lead{font-size:18px;color:var(--mute)}
 /* nav */
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:rgba(14,15,17,.84);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+header .logo{color:#ffffff}
 .nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
 .logo{display:inline-flex;flex-direction:column;align-items:center;gap:.14em;font:600 23px/1 Barlow,sans-serif;letter-spacing:-.026em;text-decoration:none;color:var(--ink)}
-.logo svg{display:block;flex:none;width:5.1em;height:auto}
+.logo svg{display:block;flex:none;width:5.3em;height:auto}
 .logo span{white-space:nowrap}
 .logo.big{font-size:34px}
 .nav nav{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto}
-.nav nav a{text-decoration:none;color:var(--mute);font-weight:500;padding:8px 0}
-.nav nav a:hover{color:var(--ink)}
+.nav nav a{text-decoration:none;color:rgba(255,255,255,.82);font-weight:500;padding:8px 0}
+.nav nav a:hover{color:#ffffff}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:6px;border:0;background:var(--ink);color:var(--bg);font:600 17px Barlow;cursor:pointer;text-decoration:none}
 .btn.k{background:var(--kraft);color:#2a2116}
 .btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--kraft-d);outline-offset:2px}
