@@ -45,7 +45,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .top{position:relative;height:clamp(420px,72vh,720px);overflow:hidden;background:#3c4144;color:#fff}
 .top picture{position:absolute;inset:0}
 .top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;animation:zoom 14s ease-out both}
-@media(min-width:900px){.top{width:100%;height:min(66.667vw,92vh);min-height:560px}.top img{animation:none;object-position:50% 0}}
+@media(min-width:900px){.top{width:100%;height:min(66.667vw,calc(85vh - 60px));min-height:440px}.top img{animation:none;object-position:50% 60%}}
 @keyframes zoom{from{transform:scale(1.06)}to{transform:scale(1)}}
 .top::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1c1f22e6 0,#1c1f2299 38%,transparent 65%)}
 .topt{position:relative;z-index:1;max-width:1240px;height:100%;margin:0 auto;padding:0 max(5vw,16px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
