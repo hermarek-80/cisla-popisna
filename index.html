@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Číslo popisné – čísla popisná na míru</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#23272b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Antonio:wght@300;500&family=DM+Serif+Display&family=Bebas+Neue&family=Josefin+Sans:wght@300&family=Montserrat:wght@600&family=Playfair+Display:wght@500&family=Space+Grotesk:wght@500&family=Archivo+Black&family=Poiret+One&display=swap" rel="stylesheet">
@@ -33,8 +36,10 @@ img{display:block;max-width:100%;height:auto}
 /* nav */
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
-.logo{font:700 24px/1 "Barlow Condensed";text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo b{display:inline-grid;place-items:center;width:38px;height:38px;background:var(--kraft);color:#2a2116;border-radius:4px;font-size:20px}
+.logo{display:inline-grid;gap:3px;text-decoration:none;color:var(--ink)}
+.logo svg{display:block;width:100%;height:auto}
+.logo span{font:600 23px/1 Barlow,sans-serif;letter-spacing:-.6px;white-space:nowrap}
+.logo.big{gap:6px}.logo.big span{font-size:34px;letter-spacing:-1px}
 .nav nav{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto}
 .nav nav a{text-decoration:none;color:var(--mute);font-weight:500;padding:8px 0}
 .nav nav a:hover{color:var(--ink)}
@@ -119,14 +124,14 @@ input,select,textarea{font:16px Barlow;color:var(--ink);background:var(--bg);bor
 #done{display:none;background:var(--paper);border:2px solid var(--ok);border-radius:10px;padding:24px}
 #done pre{white-space:pre-wrap;background:var(--bg);padding:14px;border-radius:6px;font:14px/1.5 Barlow}
 footer{border-top:1px solid var(--line)}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:15px}
 @media(max-width:900px){.hero,.form,.get{grid-template-columns:minmax(0,1fr)}.pick{position:static}}
 @media(max-width:600px){.nav nav{display:none}.refs{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}.stage{aspect-ratio:1/1}}
 </style>
 </head>
 <body>
 <header><div class="nav">
-  <a class="logo" href="#top"><b>čp</b>Číslo popisné</a>
+  <a class="logo" href="#top" aria-label="Číslo popisné – úvod"><svg viewBox="0 0 300 96" aria-hidden="true"><path d="M14 86 L150 16 L286 86" fill="none" stroke="#c4a47c" stroke-width="18" stroke-linejoin="miter"/></svg><span>číslo popisné</span></a>
   <nav><a href="#jak">Jak to funguje</a><a href="#konfigurator">Navrhnout</a><a href="#materialy">Materiály</a><a href="#reference">Reference</a><a href="#poptavka">Poptávka</a></nav>
   <a class="btn k" href="#poptavka">Poptat</a>
 </div></header>
@@ -251,7 +256,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 </main>
 
 <footer class="band"><div class="wrap">
-  <span><b>Číslo popisné</b> · čísla popisná a orientační na míru · cislopopisne.cz</span>
+  <a class="logo big" href="#top" aria-label="Číslo popisné – úvod"><svg viewBox="0 0 300 96" aria-hidden="true"><path d="M14 86 L150 16 L286 86" fill="none" stroke="#c4a47c" stroke-width="18" stroke-linejoin="miter"/></svg><span>číslo popisné</span></a>
+  <span>Čísla popisná a orientační na míru · cislopopisne.cz</span>
   <span>© 2026</span>
 </div></footer>
 
