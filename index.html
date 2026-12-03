@@ -36,10 +36,10 @@ img{display:block;max-width:100%;height:auto}
 /* nav */
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
-.logo{display:inline-grid;gap:3px;text-decoration:none;color:var(--ink)}
-.logo svg{display:block;width:100%;height:auto}
-.logo span{font:600 23px/1 Barlow,sans-serif;letter-spacing:-.6px;white-space:nowrap}
-.logo.big{gap:6px}.logo.big span{font-size:34px;letter-spacing:-1px}
+.logo{display:inline-flex;flex-direction:column;align-items:center;gap:.14em;font:600 23px/1 Barlow,sans-serif;letter-spacing:-.026em;text-decoration:none;color:var(--ink)}
+.logo svg{display:block;flex:none;width:5.1em;height:auto}
+.logo span{white-space:nowrap}
+.logo.big{font-size:34px}
 .nav nav{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto}
 .nav nav a{text-decoration:none;color:var(--mute);font-weight:500;padding:8px 0}
 .nav nav a:hover{color:var(--ink)}
